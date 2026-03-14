@@ -13,18 +13,12 @@ A modern, visually impressive web application that predicts whether a student wi
 
 ---
 
-## Demo
-
-![Screenshot of the app](screenshot.png)
-
----
-
 ## Getting Started
 
 ### 1. Clone the Repository
 
 ```sh
-git clone https://github.com/yourusername/student-pass-fail-ai.git
+git clone https://github.com/Davies-hub/student-pass-fail-AI.git
 cd student-pass-fail-ai
 ```
 
