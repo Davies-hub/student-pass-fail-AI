@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Student Pass/Fail Predictor</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { min-height: 100vh; background: #eeebe3; }
+  </style>
+</head>
+<body>
+  <main class="card hero">
+    <header class="hero-header">
+      <div class="hero-greeting">
+        <span class="label">Welcome</span>
+        <span class="hero-title">Student Pass/Fail Predictor</span>
+      </div>
+      <div class="profile-img-wrap">
+        <img src="https://randomuser.me/api/portraits/lego/1.jpg" alt="Profile" class="profile-img">
+        <span class="notif-badge"></span>
+      </div>
+    </header>
+    <form action="/predict" method="post" class="form">
+      <label>Attendance (%)<input type="number" name="attendance_pct" min="0" max="100" step="1" value="{{ values.attendance_pct if values else 80 }}"></label>
+      <label>Homework (%)<input type="number" name="homework_pct" min="0" max="100" step="1" value="{{ values.homework_pct if values else 80 }}"></label>
+      <label>Midterm score<input type="number" name="midterm_score" min="0" max="100" step="1" value="{{ values.midterm_score if values else 70 }}"></label>
+      <label>Study hours per week<input type="number" name="study_hours_per_week" min="0" step="0.1" value="{{ values.study_hours_per_week if values else 5 }}"></label>
+      <div class="btnwrap">
+        <button type="submit" class="cta">Make Prediction</button>
+      </div>
+    </form>
+    {% if result %}
+    <section class="result">
+      <h2>Result: <span class="label {{ 'pass' if label=='PASS' else 'fail' }}">{{ label }}</span></h2>
+      <div class="bento-metric">
+        <span class="bento-title">Predicted probability of passing</span>
+        <span class="bento-value">{{ prob }}</span>
+      </div>
+    </section>
+    {% endif %}
+    <section class="info-section">
+      <div class="info-card">
+        <h3>How does this work?</h3>
+        <p>This tool predicts whether a student will pass or fail based on attendance, homework, midterm score, and study hours. The model is trained using Logistic Regression for interpretable, reliable results.</p>
+      </div>
+      <div class="info-card">
+        <h3>About the Model</h3>
+        <ul>
+          <li><b>Logistic Regression:</b> A simple, interpretable model for binary outcomes.</li>
+        </ul>
+      </div>
+    </section>
+    <footer>
+      <small>Model: Logistic Regression · Local demo</small>
+    </footer>
+  </main>
+</body>
+</html>
